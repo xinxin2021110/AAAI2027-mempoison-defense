@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mempoison"
+version = "0.1.0"
+description = "Benchmark pipeline for long-context memory QA under poisoning: dialogs, facts, attacks (P1–P4), defenses, and metrics."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "MemPoison contributors" }]
+keywords = ["llm", "memory", "poisoning", "benchmark", "retrieval", "safety"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "requests>=2.31.0",
+  "tqdm>=4.66.0",
+  "pydantic>=2.6.0",
+  "python-dotenv>=1.0.0",
+  "numpy>=1.26.0",
+  "pandas>=2.2.0",
+  "scikit-learn>=1.4.0",
+  "matplotlib>=3.8.0",
+  "rank_bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+mempoison = "mempoison.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xinxin2021110/AAAI2027-mempoison-defense"
+Repository = "https://github.com/xinxin2021110/AAAI2027-mempoison-defense"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mempoison = ["assets/prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
